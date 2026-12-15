@@ -34,6 +34,14 @@ final class Settings: ObservableObject {
     @Published var side: Side {
         didSet { d.set(side.rawValue, forKey: "side") }
     }
+    /// Minutes before a meeting to play the chime; 0 = off.
+    @Published var alertMinutes: Int {
+        didSet { d.set(alertMinutes, forKey: "alertMinutes") }
+    }
+    /// macOS sound name for the chime.
+    @Published var alertSound: String {
+        didSet { d.set(alertSound, forKey: "alertSound") }
+    }
     /// How many cards (date chips included) show at once; the arrows page through the rest.
     @Published var perPage: Int {
         didSet { d.set(perPage, forKey: "perPage") }
@@ -48,6 +56,8 @@ final class Settings: ObservableObject {
         days = storedDays > 0 ? storedDays : 60
         onTop = d.bool(forKey: "onTop")
         side = Side(rawValue: d.string(forKey: "side") ?? "") ?? .right
+        alertMinutes = d.object(forKey: "alertMinutes") as? Int ?? 5
+        alertSound = d.string(forKey: "alertSound") ?? "Glass"
         let storedPer = d.integer(forKey: "perPage")
         perPage = storedPer > 0 ? storedPer : 6
     }

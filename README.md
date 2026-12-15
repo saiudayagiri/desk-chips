@@ -1,6 +1,7 @@
 # DeskChips
 
-Countdown chips for your upcoming meetings and reminders, pinned to the edge of your Mac desktop.
+Still missing meetings? DeskChips keeps every upcoming meeting counting down at the edge of your Mac
+screen, and plays a chime before it starts, even while you're busy in another app.
 
 **[Website and setup guide](https://saiudayagiri.github.io/desk-chips/)** · **[Download for Mac](https://github.com/saiudayagiri/desk-chips/releases/latest/download/DeskChips.zip)**
 
@@ -17,6 +18,8 @@ and Reminders that have a due date. **Nothing leaves your Mac**: there is no acc
 - **A chip for every meeting and reminder**, counting down: `22h 08m`, `1d 09h`, then `NOW` while it
   runs. An overdue reminder shows `LATE`. A meeting that starts within the hour turns red and
   blinks.
+- **A chime before every meeting**, 5 minutes before by default (or 1, 10, 15, or off). The chips also
+  come in front of your windows until the meeting starts, so you see it from any app.
 - **Date chips** (Today, Tomorrow, Fri 18 …) head each day. Hover one for the day at a glance: how many
   meetings, how much time is booked, first to last, and what's next.
 - **A short, centred column.** It shows a few chips at a time (4, 6, 8 or 10) with up and down arrows
@@ -27,7 +30,7 @@ and Reminders that have a due date. **Nothing leaves your Mac**: there is no acc
     The calendar itself is untouched.
   - **Delete** this occurrence. It asks first and never deletes a whole series.
   - Click a chip to open it in Calendar or Reminders.
-- **Menu bar icon** for: days ahead (7 to 90), which calendars, chips at once, always on top,
+- **Menu bar icon** for: the chime, days ahead (7 to 90), which calendars, chips at once, always on top,
   left or right edge, launch at login, and bringing back hidden chips.
 
 ## Install

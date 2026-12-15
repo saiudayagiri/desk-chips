@@ -21,6 +21,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var expanded = false
     private let settings = Settings.shared
     private var panel: ChipPanel!
+    private lazy var alerter = Alerter(store: store)
+    /// After a chime, the chips float over other apps until this time (the meeting's start).
+    private var raisedUntil = Date.distantPast
     private var statusItem: NSStatusItem!
 
     static let width: CGFloat = 120          // 108 px card + 12 px for its shadow
@@ -56,7 +59,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
         ) { [weak self] _ in self?.place() }
 
+        alerter.onAlert = { [weak self] chip in self?.raise(until: chip.start) }
         store.requestAccess()
+    }
+
+    /// Brings the chips in front of every window until the meeting starts.
+    private func raise(until start: Date) {
+        raisedUntil = start.addingTimeInterval(60)
+        pager.start = 0
+        applyLevel()
+        Timer.scheduledTimer(withTimeInterval: max(raisedUntil.timeIntervalSinceNow, 1), repeats: false) { [weak self] _ in
+            self?.applyLevel()
+        }
     }
 
     // MARK: Window placement
@@ -71,7 +85,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private func applyLevel() {
-        panel.level = settings.onTop
+        panel.level = settings.onTop || Date() < raisedUntil
             ? .floating
             // Just above the Finder's desktop icons, below every normal window.
             : NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)) + 1)
@@ -104,6 +118,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         menu.addItem(submenu("Chips at once", per))
         menu.addItem(submenu("Calendars", calendarsMenu()))
+        menu.addItem(submenu(settings.alertMinutes > 0 ? "Sound: \(settings.alertMinutes) min before" : "Sound: off", soundMenu()))
         menu.addItem(.separator())
 
         let top = item("Always on top", #selector(toggleTop))
@@ -153,6 +168,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         if m.numberOfItems == 0 { m.addItem(withTitle: "No access yet", action: nil, keyEquivalent: "") }
         return m
+    }
+
+    private func soundMenu() -> NSMenu {
+        let m = NSMenu()
+        m.addItem(withTitle: "Play a chime before each meeting", action: nil, keyEquivalent: "")
+        let off = item("Off", #selector(setAlertMinutes(_:)))
+        off.tag = 0
+        off.state = settings.alertMinutes == 0 ? .on : .off
+        m.addItem(off)
+        for n in Alerter.leads {
+            let i = item(n == 1 ? "1 minute before" : "\(n) minutes before", #selector(setAlertMinutes(_:)))
+            i.tag = n
+            i.state = settings.alertMinutes == n ? .on : .off
+            m.addItem(i)
+        }
+        m.addItem(.separator())
+        m.addItem(withTitle: "Chime", action: nil, keyEquivalent: "")
+        for name in Alerter.sounds {
+            let i = item(name, #selector(setAlertSound(_:)))
+            i.representedObject = name
+            i.state = settings.alertSound == name ? .on : .off
+            m.addItem(i)
+        }
+        return m
+    }
+
+    @objc private func setAlertMinutes(_ sender: NSMenuItem) {
+        settings.alertMinutes = sender.tag
+    }
+
+    @objc private func setAlertSound(_ sender: NSMenuItem) {
+        guard let name = sender.representedObject as? String else { return }
+        settings.alertSound = name
+        Alerter.play(name)   // let the person hear what they picked
     }
 
     private func item(_ title: String, _ sel: Selector, key: String = "") -> NSMenuItem {

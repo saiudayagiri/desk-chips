@@ -87,6 +87,18 @@ kbd { font: .85em var(--text); border: 1px solid var(--line); border-bottom-widt
 .feature p { color: var(--mid); margin: 0 0 12px; max-width: 30em; }
 .feature figure { margin: 0; }
 .feature img { margin-left: auto; }
+.sound-menu { display: flex; justify-content: flex-end; margin: 0; }
+.menu-mock {
+  width: 250px; padding: 6px; border-radius: 12px; font-size: 13.5px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--line); box-shadow: 0 18px 40px -16px rgba(0,0,0,.35);
+  display: grid;
+}
+.menu-mock span { padding: 4px 10px 4px 26px; border-radius: 6px; position: relative; }
+.menu-mock .menu-head { padding-left: 10px; color: var(--faint); font-size: 12.5px; }
+.menu-mock .on::before { content: "✓"; position: absolute; left: 9px; font-weight: 700; }
+.menu-mock span.on { font-weight: 600; }
+.menu-mock hr { border: 0; border-top: 1px solid var(--line); margin: 5px 8px; }
 .chip-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: flex-end; }
 .chip-row figcaption { width: 100%; text-align: right; font-size: 14px; color: var(--faint); }
 .chip-row .card { width: 110px; }

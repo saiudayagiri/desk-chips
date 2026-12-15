@@ -27,6 +27,7 @@
           <li><a href="#install">Install</a></li>
           <li><a href="#first-run">First run</a></li>
           <li><a href="#chips">Reading the chips</a></li>
+          <li><a href="#sound">The chime</a></li>
           <li><a href="#hover">Hovering a chip</a></li>
           <li><a href="#menu">The menu bar icon</a></li>
           <li><a href="#calendars">Adding calendars</a></li>
@@ -40,7 +41,7 @@
 
       <main class="doc">
         <h1>DeskChips guide</h1>
-        <p class="lead">Everything you need to install DeskChips, make it show the right calendars, and understand what each chip is telling you.</p>
+        <p class="lead">Everything you need to install DeskChips, make it show the right calendars, set the chime, and understand what each chip is telling you.</p>
 
         <section id="install">
           <h2>Install</h2>
@@ -80,6 +81,18 @@
           <p>Only a few chips show at once, six by default. Use the round arrows above and below the column to see earlier or later ones. If a day carries on to the next page, its date chip appears again at the top.</p>
         </section>
 
+        <section id="sound">
+          <h2>The chime before a meeting</h2>
+          <p>So you don't miss a meeting while you're working in another app, DeskChips plays a chime three times before each meeting starts. At the same moment it brings your chips in front of every window, with that meeting's chip blinking red. They go back behind your windows a minute after the meeting starts.</p>
+          <ul>
+            <li>It's on from the start, five minutes before each meeting.</li>
+            <li>Change it under <b>Sound</b> in the menu: off, or 1, 5, 10 or 15 minutes before.</li>
+            <li>Pick the chime in the same menu. Choosing one plays it, so you can hear it first.</li>
+            <li>It plays for meetings with a start time, not for all-day events or reminders.</li>
+            <li>It isn't a notification, so Focus and Do Not Disturb don't silence it. Your Mac's volume does.</li>
+          </ul>
+        </section>
+
         <section id="hover">
           <h2>Hovering a chip</h2>
           <p>Hover a <b>date chip</b> to see the whole day: each meeting with its time, how much of the day is booked, the first and last times, and how long until the next meeting. Click a meeting in that list to open it in Calendar.</p>
@@ -101,6 +114,7 @@
             <div><b>Show next</b><span>How far ahead to look: 7, 14, 30, 60 or 90 days. The default is 60.</span></div>
             <div><b>Chips at once</b><span>4, 6, 8 or 10 chips per page, date chips included.</span></div>
             <div><b>Calendars</b><span>Tick the calendars and reminder lists you want to see.</span></div>
+            <div><b>Sound</b><span>When to play the chime before a meeting, or off, and which chime. See <a href="#sound">the chime</a>.</span></div>
             <div><b>Always on top</b><span>Float the chips over your windows instead of sitting on the wallpaper.</span></div>
             <div><b>Show on left edge</b><span>Move the column to the left side of the screen.</span></div>
             <div><b>Launch at login</b><span>Start DeskChips when you log in to your Mac.</span></div>
@@ -133,6 +147,8 @@
           <p>Only the organiser can move a meeting, and some calendars, such as subscriptions, are read-only. DeskChips says so in place of the Extend buttons.</p>
           <h3>macOS asks for calendar access again</h3>
           <p>This can happen after you update or rebuild DeskChips. Allow it again; your settings are kept.</p>
+          <h3>I didn't hear the chime</h3>
+          <p>Check that <b>Sound</b> in the menu isn't set to off, and that your Mac isn't muted. The chime only plays while DeskChips is running, and only for meetings with a start time. Turn on <b>Launch at login</b> so it's always running.</p>
           <h3>The chips are hidden behind windows</h3>
           <p>That's the default, so they don't get in your way. Turn on <b>Always on top</b>, or show the desktop with a trackpad spread or <kbd>⌘</kbd> <kbd>F3</kbd>.</p>
           <p>Something else wrong? <a href="https://github.com/saiudayagiri/desk-chips/issues">Open an issue</a> with your macOS version and what happened. Please describe your meetings instead of pasting their real titles.</p>
