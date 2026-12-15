@@ -1,0 +1,44 @@
+import AppKit
+import SwiftUI
+
+/// `DeskChips --preview out.png [first] [hover-id]` draws the chip column with made-up events,
+/// to check the layout without calendar access or a screenshot.
+@MainActor
+enum Preview {
+    static func render(to path: String, first: Int, hoverID: String?) {
+        isPreview = true
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: Date())
+        func at(_ day: Int, _ hour: Int, _ min: Int = 0) -> Date {
+            cal.date(byAdding: .minute, value: day * 1440 + hour * 60 + min, to: today)!
+        }
+        let colors: [NSColor] = [.systemBlue, .systemGreen, .systemOrange, .systemPurple]
+        let rows: [(String, Int, Int, Int)] = [
+            ("Design review", 0, 23, 30), ("Send weekly update", 0, 23, 50),
+            ("Team standup", 1, 10, 0), ("Lunch with Alex", 1, 13, 0), ("Dentist", 1, 17, 30),
+            ("Product demo", 2, 10, 0), ("Rent due", 3, 12, 0), ("Flight to Berlin", 5, 9, 0),
+        ]
+        let chips = rows.enumerated().map { i, r in
+            Chip(id: "p\(i)", kind: .event, title: r.0, calendarName: "Work", calendarColor: colors[i % 4],
+                 start: at(r.1, r.2, r.3), end: at(r.1, r.2 + 1, r.3), allDay: false, itemIdentifier: "p\(i)")
+        }
+        let store = CalendarStore()
+        store.showSample(chips)
+        let pager = Pager()
+        pager.start = first
+        let hover = HoverModel()
+        if let hoverID { hover.enter(hoverID) }
+        let width: CGFloat = hoverID == nil ? 140 : 720
+        let view = ChipColumn(store: store, hover: hover, pager: pager)
+            .frame(width: width, height: 760)
+            .background(Color(nsColor: .underPageBackgroundColor))
+        let r = ImageRenderer(content: view)
+        r.scale = 2
+        guard let img = r.nsImage, let tiff = img.tiffRepresentation,
+              let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]) else {
+            print("render failed"); exit(1)
+        }
+        try! png.write(to: URL(fileURLWithPath: path))
+        print("wrote \(path)")
+    }
+}
