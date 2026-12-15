@@ -22,12 +22,16 @@ enum Tok {
 struct Urgency {
     let label: String
     let text: Color, border: Color, fill: Color
+    /// Starts within the hour: drawn red and blinking.
+    let soon: Bool
 
     init(_ chip: Chip, now: Date) {
         let secs = chip.start.timeIntervalSince(now)
         let blue = (dyn(0x005ed1, 0x8fc5ff), dyn(0x0673f9, 0x5aa9ff, 0.5), dyn(0x0673f9, 0x5aa9ff, 0.08))
-        // One colour for every chip (the tracker blue); the countdown text says how soon.
-        (text, border, fill) = blue
+        let red = (dyn(0xc81e1e, 0xfca5a5), dyn(0xdc2626, 0xf87171, 0.7), dyn(0xdc2626, 0xf87171, 0.12))
+        // Blue for every chip; only a meeting starting within the hour turns red and blinks.
+        soon = secs > 0 && secs <= 3_600
+        (text, border, fill) = soon ? red : blue
         if chip.kind == .reminder && secs < 0 {
             label = "LATE"
         } else if secs <= 0 {
@@ -184,7 +188,21 @@ struct ChipView: View {
         .onTapGesture(perform: onOpen)
     }
 
-    private func stamp(_ u: Urgency) -> some View {
+    @ViewBuilder private func stamp(_ u: Urgency) -> some View {
+        if u.soon {
+            // Fades in and out every 0.8 s; only these chips run a timer.
+            TimelineView(.periodic(from: .now, by: 0.8)) { ctx in
+                let dim = Int(ctx.date.timeIntervalSinceReferenceDate / 0.8) % 2 == 1
+                stampBody(u)
+                    .opacity(dim ? 0.35 : 1)
+                    .animation(.easeInOut(duration: 0.7), value: dim)
+            }
+        } else {
+            stampBody(u)
+        }
+    }
+
+    private func stampBody(_ u: Urgency) -> some View {
         VStack(spacing: 6) {
             Text(u.label)
                 .font(.system(size: 15, weight: .heavy))

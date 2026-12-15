@@ -22,8 +22,11 @@ enum Preview {
             Chip(id: "p\(i)", kind: .event, title: r.0, calendarName: "Work", calendarColor: colors[i % 4],
                  start: at(r.1, r.2, r.3), end: at(r.1, r.2 + 1, r.3), allDay: false, itemIdentifier: "p\(i)")
         }
+        let soon = Chip(id: "soon", kind: .event, title: "Call with Sam", calendarName: "Work", calendarColor: .systemRed,
+                        start: Date().addingTimeInterval(40 * 60), end: Date().addingTimeInterval(70 * 60),
+                        allDay: false, itemIdentifier: "soon")
         let store = CalendarStore()
-        store.showSample(chips)
+        store.showSample(([soon] + chips).sorted { $0.start < $1.start })
         let pager = Pager()
         pager.start = first
         let hover = HoverModel()

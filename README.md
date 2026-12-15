@@ -13,7 +13,8 @@ and Reminders that have a due date. **Nothing leaves your Mac**: there is no acc
 ## What it does
 
 - **A chip for every meeting and reminder**, counting down: `22h 08m`, `1d 09h`, then `NOW` while it
-  runs. An overdue reminder shows `LATE`.
+  runs. An overdue reminder shows `LATE`. A meeting that starts within the hour turns red and
+  blinks.
 - **Date chips** (Today, Tomorrow, Fri 18 …) head each day. Hover one for the day at a glance: how many
   meetings, how much time is booked, first to last, and what's next.
 - **A short, centred column.** It shows a few chips at a time (4, 6, 8 or 10) with up and down arrows
