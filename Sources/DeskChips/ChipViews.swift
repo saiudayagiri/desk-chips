@@ -189,7 +189,7 @@ struct ChipView: View {
     }
 
     @ViewBuilder private func stamp(_ u: Urgency) -> some View {
-        if u.soon {
+        if u.soon && !isPreview {
             // Fades in and out every 0.8 s; only these chips run a timer.
             TimelineView(.periodic(from: .now, by: 0.8)) { ctx in
                 let dim = Int(ctx.date.timeIntervalSinceReferenceDate / 0.8) % 2 == 1

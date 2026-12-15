@@ -5,12 +5,15 @@
 set -eu
 cd "$(dirname "$0")"
 
-swift build -c release
+# One app for Apple silicon and Intel Macs.
+ARCHS="--arch arm64 --arch x86_64"
+swift build -c release $ARCHS
+BIN=$(swift build -c release $ARCHS --show-bin-path)
 
 APP=build/DeskChips.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp .build/release/DeskChips "$APP/Contents/MacOS/DeskChips"
+cp "$BIN/DeskChips" "$APP/Contents/MacOS/DeskChips"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 codesign --force --sign - "$APP"   # ad-hoc signature so macOS can ask for calendar access
 echo "Built $APP"
@@ -29,5 +32,6 @@ if [ "${1:-}" = "--zip" ]; then
     ZIP="build/DeskChips-$VERSION.zip"
     rm -f "$ZIP"
     ditto -c -k --keepParent "$APP" "$ZIP"
+    cp "$ZIP" build/DeskChips.zip   # same file under a fixed name, for the site's download link
     echo "Packed $ZIP"
 fi

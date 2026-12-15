@@ -13,12 +13,12 @@ jobs:
   build:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build
         run: ./build.sh --zip
       - name: Render a preview
-        run: .build/release/DeskChips --preview build/preview.png
-      - uses: actions/upload-artifact@v4
+        run: build/DeskChips.app/Contents/MacOS/DeskChips --preview build/preview.png
+      - uses: actions/upload-artifact@v5
         with:
           name: DeskChips
           path: |
@@ -28,4 +28,4 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" build/DeskChips-*.zip --title "DeskChips $GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" build/DeskChips-*.zip build/DeskChips.zip --title "DeskChips $GITHUB_REF_NAME" --generate-notes

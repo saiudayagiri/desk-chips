@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide: DeskChips</title>
+  <meta name="description" content="How to install DeskChips, read the chips, choose calendars, and fix common problems.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="guide-page">
+  <div class="page">
+    <header class="top">
+      <a class="brand" href="./" aria-label="DeskChips home">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="2" width="20" height="9" rx="3" fill="#0673f9"/><rect x="3.5" y="14.5" width="19" height="9" rx="3" fill="#eaf2fe" stroke="#0673f9" stroke-dasharray="2.5 2"/></svg>
+        DeskChips
+      </a>
+      <nav aria-label="Site">
+        <a href="guide.html" aria-current="page">Guide</a>
+        <a href="https://github.com/saiudayagiri/desk-chips">GitHub</a>
+      </nav>
+    </header>
+
+    <div class="guide">
+      <nav class="toc" aria-label="On this page">
+        <ol>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#first-run">First run</a></li>
+          <li><a href="#chips">Reading the chips</a></li>
+          <li><a href="#hover">Hovering a chip</a></li>
+          <li><a href="#menu">The menu bar icon</a></li>
+          <li><a href="#calendars">Adding calendars</a></li>
+          <li><a href="#problems">Fixing problems</a></li>
+          <li><a href="#update">Updating</a></li>
+          <li><a href="#uninstall">Uninstalling</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#build">Building from source</a></li>
+        </ol>
+      </nav>
+
+      <main class="doc">
+        <h1>DeskChips guide</h1>
+        <p class="lead">Everything you need to install DeskChips, make it show the right calendars, and understand what each chip is telling you.</p>
+
+        <section id="install">
+          <h2>Install</h2>
+          <p>DeskChips needs macOS 14 Sonoma or later. It runs on Apple silicon and Intel Macs.</p>
+          <ol>
+            <li><a href="https://github.com/saiudayagiri/desk-chips/releases/latest/download/DeskChips.zip">Download DeskChips</a> and open the zip file. You get <b>DeskChips.app</b>.</li>
+            <li>Drag DeskChips.app into your <b>Applications</b> folder.</li>
+            <li>Double-click it. macOS shows a message that it can't check the app, and won't open it. Click <b>Done</b>.</li>
+            <li>Open <b>System Settings</b>, choose <b>Privacy &amp; Security</b>, and scroll down to the message about DeskChips. Click <b>Open Anyway</b>, then confirm with your password or Touch ID.</li>
+          </ol>
+          <p class="note">You only need step 4 once. macOS asks because DeskChips isn't notarised by Apple, which requires a paid Apple developer account. The app is built straight from the public code by GitHub, and you can <a href="#build">build it yourself</a> if you'd rather.</p>
+          <p>If you're comfortable with Terminal, this does the same as step 4:</p>
+          <pre><code>xattr -dr com.apple.quarantine /Applications/DeskChips.app</code></pre>
+        </section>
+
+        <section id="first-run">
+          <h2>First run</h2>
+          <ol>
+            <li>When DeskChips opens, macOS asks for access to your <b>Calendars</b> and then your <b>Reminders</b>. Allow both. Reminders are optional; without them you only see meetings.</li>
+            <li>Your chips appear at the right edge of the main screen, centred top to bottom.</li>
+            <li>A calendar icon appears in the menu bar at the top of the screen. That's where every setting lives. DeskChips has no Dock icon and no window of its own.</li>
+            <li>Open the menu bar icon and choose <b>Launch at login</b>, so the chips are there every time you start your Mac.</li>
+          </ol>
+          <p>By default the chips sit on your wallpaper, behind your windows, like files on the desktop. Turn on <b>Always on top</b> in the menu if you want them to float over everything.</p>
+        </section>
+
+        <section id="chips">
+          <h2>Reading the chips</h2>
+          <p>Each chip shows how long until something starts, and the start of its name. Days are headed by a solid date chip.</p>
+          <div class="legend">
+            <div><div class="card"><div class="stamp day"><b>TODAY</b><small>3 meetings</small></div></div><p><strong>Date chip.</strong> Starts each day: Today, Tomorrow, then the weekday and date. It says how many meetings that day has.</p></div>
+            <div><div class="card"><div class="stamp"><b>3h 10m</b><small>Design review</small></div></div><p><strong>Blue countdown.</strong> Hours and minutes under a day away, then days and hours, like <code>1d 08h</code>.</p></div>
+            <div><div class="card"><div class="stamp soon"><b>38m</b><small>Call with Sam</small></div></div><p><strong>Red and blinking.</strong> Starts within the hour. If you've turned on Reduce motion in your Mac's Accessibility settings, it stays red without blinking.</p></div>
+            <div><div class="card"><div class="stamp"><b>NOW</b><small>Team standup</small></div></div><p><strong>Now.</strong> The meeting has started and hasn't ended yet.</p></div>
+            <div><div class="card"><div class="stamp"><b>LATE</b><small>Pay rent</small></div></div><p><strong>Late.</strong> A reminder that was due in the last two weeks and isn't marked done yet.</p></div>
+          </div>
+          <p>Only a few chips show at once, six by default. Use the round arrows above and below the column to see earlier or later ones. If a day carries on to the next page, its date chip appears again at the top.</p>
+        </section>
+
+        <section id="hover">
+          <h2>Hovering a chip</h2>
+          <p>Hover a <b>date chip</b> to see the whole day: each meeting with its time, how much of the day is booked, the first and last times, and how long until the next meeting. Click a meeting in that list to open it in Calendar.</p>
+          <p>Hover a <b>meeting chip</b> to see its details and these actions:</p>
+          <ul>
+            <li><b>Join meeting</b> appears when the event has a Google Meet, Zoom, Teams or Webex link.</li>
+            <li><b>Open in Calendar</b>, or <b>Open in Reminders</b> for a reminder. Clicking the chip itself does the same.</li>
+            <li><b>Extend</b> moves this one occurrence later by 1 hour, 1 day or 1 week, keeping its length. It isn't offered for meetings someone else organised, or for calendars you can only read.</li>
+            <li><b>Hide</b> takes the chip off your desk without changing your calendar. Choose <b>Just this one</b>, or <b>All named like this</b> to hide a recurring meeting for good, including future ones.</li>
+            <li><b>Delete</b> asks you to confirm, then deletes only this occurrence, never a whole series. For a meeting you were invited to it says <b>Remove from my calendar</b>.</li>
+          </ul>
+        </section>
+
+        <section id="menu">
+          <h2>The menu bar icon</h2>
+          <p>Click the calendar icon in the menu bar. The first line shows how many chips are coming up.</p>
+          <div class="menu-list">
+            <div><b>Refresh</b><span>Reads your calendars again. DeskChips also updates by itself when a calendar changes. Shortcut <kbd>⌘</kbd> <kbd>R</kbd>.</span></div>
+            <div><b>Show next</b><span>How far ahead to look: 7, 14, 30, 60 or 90 days. The default is 60.</span></div>
+            <div><b>Chips at once</b><span>4, 6, 8 or 10 chips per page, date chips included.</span></div>
+            <div><b>Calendars</b><span>Tick the calendars and reminder lists you want to see.</span></div>
+            <div><b>Always on top</b><span>Float the chips over your windows instead of sitting on the wallpaper.</span></div>
+            <div><b>Show on left edge</b><span>Move the column to the left side of the screen.</span></div>
+            <div><b>Launch at login</b><span>Start DeskChips when you log in to your Mac.</span></div>
+            <div><b>Hidden</b><span>Only appears once you've hidden something. Click an item to put it back.</span></div>
+            <div><b>Open Calendar</b><span>Opens the Calendar app.</span></div>
+            <div><b>Quit DeskChips</b><span>Removes the chips until you open the app again. Shortcut <kbd>⌘</kbd> <kbd>Q</kbd>.</span></div>
+          </div>
+        </section>
+
+        <section id="calendars">
+          <h2>Adding calendars</h2>
+          <p>DeskChips shows whatever the Calendar app on your Mac shows. To add a calendar, add it to your Mac:</p>
+          <ul>
+            <li><b>Google or Outlook:</b> open System Settings, then Internet Accounts, add the account, and switch on Calendars. Add Reminders too if you use them.</li>
+            <li><b>Calendars shared with you in Google:</b> Google only sends some of them to Apple devices. Choose which ones at <a href="https://calendar.google.com/calendar/syncselect">calendar.google.com/calendar/syncselect</a>.</li>
+            <li><b>A subscription link</b> (an address ending in <code>.ics</code>): in the Calendar app, choose File, then New Calendar Subscription.</li>
+          </ul>
+          <p>New calendars appear in DeskChips on their own. Holiday, festival and birthday calendars, and Siri suggestions, are switched off the first time they appear so they don't crowd your desk. Turn any of them on under <b>Calendars</b> in the menu.</p>
+        </section>
+
+        <section id="problems">
+          <h2>Fixing problems</h2>
+          <h3>The column says "Allow calendar access to see your chips"</h3>
+          <p>Click <b>Open Settings</b> on that chip, or open System Settings, then Privacy &amp; Security, then Calendars, and switch on DeskChips. Do the same under Reminders if you want reminders.</p>
+          <h3>It says "Nothing in the next 60 days"</h3>
+          <p>Check that the calendar is ticked under <b>Calendars</b> in the menu, and that the events show in the Calendar app. If your meetings are further away, choose a longer range under <b>Show next</b>.</p>
+          <h3>A Google calendar is missing</h3>
+          <p>Make sure Calendars is switched on for that account in Internet Accounts. For a calendar someone shared with you, tick it at <a href="https://calendar.google.com/calendar/syncselect">Google's sync settings</a>, then choose Refresh in the DeskChips menu.</p>
+          <h3>I can't move a meeting</h3>
+          <p>Only the organiser can move a meeting, and some calendars, such as subscriptions, are read-only. DeskChips says so in place of the Extend buttons.</p>
+          <h3>macOS asks for calendar access again</h3>
+          <p>This can happen after you update or rebuild DeskChips. Allow it again; your settings are kept.</p>
+          <h3>The chips are hidden behind windows</h3>
+          <p>That's the default, so they don't get in your way. Turn on <b>Always on top</b>, or show the desktop with a trackpad spread or <kbd>⌘</kbd> <kbd>F3</kbd>.</p>
+          <p>Something else wrong? <a href="https://github.com/saiudayagiri/desk-chips/issues">Open an issue</a> with your macOS version and what happened. Please describe your meetings instead of pasting their real titles.</p>
+        </section>
+
+        <section id="update">
+          <h2>Updating</h2>
+          <p>Choose <b>Quit DeskChips</b> in the menu, download the <a href="https://github.com/saiudayagiri/desk-chips/releases/latest/download/DeskChips.zip">latest version</a>, and replace the app in your Applications folder. Your settings and hidden chips stay as they were. See <a href="https://github.com/saiudayagiri/desk-chips/releases">all releases</a> for what changed.</p>
+        </section>
+
+        <section id="uninstall">
+          <h2>Uninstalling</h2>
+          <ol>
+            <li>Turn off <b>Launch at login</b> in the menu, then choose <b>Quit DeskChips</b>.</li>
+            <li>Drag DeskChips from Applications to the Bin.</li>
+            <li>To remove its settings as well, delete these from your Library folder (in Finder, hold <kbd>⌥</kbd> and open the Go menu):
+              <ul>
+                <li><code>Preferences/io.github.saiudayagiri.deskchips.plist</code></li>
+                <li><code>Application Support/DeskChips</code></li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+
+        <section id="privacy">
+          <h2>Privacy</h2>
+          <p>DeskChips reads your calendars and reminders through macOS, on your Mac, and sends nothing anywhere. It has no account, no server, no analytics and no network code apart from opening a meeting link when you click Join meeting.</p>
+          <p>It writes two things, both in your Library folder: its settings, and a list of your calendars' names (not your events), which helps when checking which calendars are shown.</p>
+        </section>
+
+        <section id="build">
+          <h2>Building from source</h2>
+          <p>You need Swift 5.9 or later. The free Command Line Tools are enough; install them with <code>xcode-select --install</code>.</p>
+          <pre><code>git clone https://github.com/saiudayagiri/desk-chips.git
+cd desk-chips
+./build.sh            # builds build/DeskChips.app
+./build.sh --install  # also copies it to ~/Applications and opens it</code></pre>
+          <p>Want to help? Read the <a href="https://github.com/saiudayagiri/desk-chips/blob/main/CONTRIBUTING.md">contributing guide</a>. A Windows or Linux version would be very welcome; please open an issue first to agree how it would read calendars.</p>
+        </section>
+      </main>
+    </div>
+
+    <footer class="foot">
+      <span>DeskChips is free software under the <a href="https://github.com/saiudayagiri/desk-chips/blob/main/LICENSE">MIT licence</a>.</span>
+      <a href="./">Home</a>
+      <a href="https://github.com/saiudayagiri/desk-chips">Source code</a>
+      <a href="https://github.com/saiudayagiri/desk-chips/issues">Report a problem</a>
+    </footer>
+  </div>
+</body>
+</html>

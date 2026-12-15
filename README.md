@@ -2,6 +2,8 @@
 
 Countdown chips for your upcoming meetings and reminders, pinned to the edge of your Mac desktop.
 
+**[Website and setup guide](https://saiudayagiri.github.io/desk-chips/)** · **[Download for Mac](https://github.com/saiudayagiri/desk-chips/releases/latest/download/DeskChips.zip)**
+
 <p>
   <img src="docs/day-summary.png" width="420" alt="Date chips for Today and Tomorrow with meeting chips under them; hovering Today shows a summary of the day">
   <img src="docs/chip-actions.png" width="420" alt="Hovering a meeting chip shows its details and actions: extend, hide, delete">
@@ -36,7 +38,7 @@ and Reminders that have a due date. **Nothing leaves your Mac**: there is no acc
    **System Settings → Privacy & Security** and click **Open Anyway**.
 3. Allow access to Calendars and Reminders when asked.
 
-Needs macOS 14 (Sonoma) or later.
+Needs macOS 14 (Sonoma) or later, on Apple silicon or Intel.
 
 **Windows and Linux:** not yet. DeskChips is a native Mac app today. A port is very welcome as a
 contribution; open an issue first so we can agree on how it reads calendars there.
@@ -58,8 +60,8 @@ after you rebuild.
 
 To check the layout without calendar access, render it with made-up meetings:
 
-    .build/release/DeskChips --preview out.png            # the column
-    .build/release/DeskChips --preview out.png 0 p0       # hovering the first meeting
+    build/DeskChips.app/Contents/MacOS/DeskChips --preview out.png        # the column
+    build/DeskChips.app/Contents/MacOS/DeskChips --preview out.png 0 p0   # hovering the first meeting
 
 ## Contributing
 

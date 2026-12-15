@@ -24,7 +24,8 @@ enum Preview {
         }
         let soon = Chip(id: "soon", kind: .event, title: "Call with Sam", calendarName: "Work", calendarColor: .systemRed,
                         start: Date().addingTimeInterval(40 * 60), end: Date().addingTimeInterval(70 * 60),
-                        allDay: false, itemIdentifier: "soon")
+                        allDay: false, itemIdentifier: "soon",
+                        notes: "Go over the launch checklist.", meetingURL: URL(string: "https://meet.example.com/abc-defg-hij"))
         let store = CalendarStore()
         store.showSample(([soon] + chips).sorted { $0.start < $1.start })
         let pager = Pager()
@@ -34,7 +35,7 @@ enum Preview {
         let width: CGFloat = hoverID == nil ? 140 : 720
         let view = ChipColumn(store: store, hover: hover, pager: pager)
             .frame(width: width, height: 760)
-            .background(Color(nsColor: .underPageBackgroundColor))
+            .padding(.leading, 24)   // room for the cards' shadows; background stays transparent
         let r = ImageRenderer(content: view)
         r.scale = 2
         guard let img = r.nsImage, let tiff = img.tiffRepresentation,
