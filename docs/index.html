@@ -60,23 +60,44 @@
         <div>
           <h2>A chime you'll hear from any app</h2>
           <p>Five minutes before a meeting, DeskChips plays a chime three times and brings your chips in front of whatever you're working in. They stay there until the meeting starts, with its chip blinking red.</p>
-          <p>Choose 1, 5, 10 or 15 minutes before, pick the sound, or turn it off, from the menu bar.</p>
+          <p>Choose 1, 5, 10 or 15 minutes before, pick one of six chimes, or turn it off, from the menu bar. Try them here first.</p>
         </div>
-        <figure class="sound-menu" aria-label="The Sound menu in DeskChips">
-          <div class="menu-mock">
-            <span class="menu-head">Play a chime before each meeting</span>
-            <span>Off</span>
-            <span>1 minute before</span>
-            <span class="on">5 minutes before</span>
-            <span>10 minutes before</span>
-            <span>15 minutes before</span>
-            <hr>
-            <span class="menu-head">Chime</span>
-            <span class="on">Glass</span>
-            <span>Hero</span>
-            <span>Ping</span>
-            <span>Submarine</span>
-          </div>
+        <figure class="chime-picker" id="chimes">
+          <fieldset>
+            <legend>Listen to the chimes</legend>
+            <div class="chime">
+              <input type="radio" name="chime" id="chime-rise" value="rise" checked>
+              <label for="chime-rise"><b>Rise</b><span>Three notes going up. The default.</span></label>
+              <button type="button" class="play" data-sound="rise" aria-label="Play Rise"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path class="icon-play" d="M5 3.5v9l7.5-4.5z" fill="currentColor"/><rect class="icon-stop" x="4" y="4" width="8" height="8" rx="1.5" fill="currentColor"/></svg></button>
+            </div>
+            <div class="chime">
+              <input type="radio" name="chime" id="chime-ding-dong" value="ding-dong">
+              <label for="chime-ding-dong"><b>Ding-dong</b><span>Two notes down, like a doorbell.</span></label>
+              <button type="button" class="play" data-sound="ding-dong" aria-label="Play Ding-dong"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path class="icon-play" d="M5 3.5v9l7.5-4.5z" fill="currentColor"/><rect class="icon-stop" x="4" y="4" width="8" height="8" rx="1.5" fill="currentColor"/></svg></button>
+            </div>
+            <div class="chime">
+              <input type="radio" name="chime" id="chime-bell" value="bell">
+              <label for="chime-bell"><b>Bell</b><span>One clear bell strike.</span></label>
+              <button type="button" class="play" data-sound="bell" aria-label="Play Bell"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path class="icon-play" d="M5 3.5v9l7.5-4.5z" fill="currentColor"/><rect class="icon-stop" x="4" y="4" width="8" height="8" rx="1.5" fill="currentColor"/></svg></button>
+            </div>
+            <div class="chime">
+              <input type="radio" name="chime" id="chime-sparkle" value="sparkle">
+              <label for="chime-sparkle"><b>Sparkle</b><span>A quick, bright run of four notes.</span></label>
+              <button type="button" class="play" data-sound="sparkle" aria-label="Play Sparkle"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path class="icon-play" d="M5 3.5v9l7.5-4.5z" fill="currentColor"/><rect class="icon-stop" x="4" y="4" width="8" height="8" rx="1.5" fill="currentColor"/></svg></button>
+            </div>
+            <div class="chime">
+              <input type="radio" name="chime" id="chime-pluck" value="pluck">
+              <label for="chime-pluck"><b>Pluck</b><span>Two gentle plucked notes.</span></label>
+              <button type="button" class="play" data-sound="pluck" aria-label="Play Pluck"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path class="icon-play" d="M5 3.5v9l7.5-4.5z" fill="currentColor"/><rect class="icon-stop" x="4" y="4" width="8" height="8" rx="1.5" fill="currentColor"/></svg></button>
+            </div>
+            <div class="chime">
+              <input type="radio" name="chime" id="chime-soft" value="soft">
+              <label for="chime-soft"><b>Soft</b><span>A slow, quiet pair for shared rooms.</span></label>
+              <button type="button" class="play" data-sound="soft" aria-label="Play Soft"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path class="icon-play" d="M5 3.5v9l7.5-4.5z" fill="currentColor"/><rect class="icon-stop" x="4" y="4" width="8" height="8" rx="1.5" fill="currentColor"/></svg></button>
+            </div>
+          </fieldset>
+          <button type="button" class="button play-app">Play it like the app does</button>
+          <figcaption>The app plays your chime three times in a row. Choose yours in the app's Sound menu.</figcaption>
         </figure>
       </section>
 
@@ -123,5 +144,6 @@
     </footer>
   </div>
   <script src="chips.js"></script>
+  <script src="chimes.js"></script>
 </body>
 </html>

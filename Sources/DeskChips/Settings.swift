@@ -57,7 +57,7 @@ final class Settings: ObservableObject {
         onTop = d.bool(forKey: "onTop")
         side = Side(rawValue: d.string(forKey: "side") ?? "") ?? .right
         alertMinutes = d.object(forKey: "alertMinutes") as? Int ?? 5
-        alertSound = d.string(forKey: "alertSound") ?? "Glass"
+        alertSound = d.string(forKey: "alertSound").flatMap { Alerter.sounds.contains($0) ? $0 : nil } ?? Alerter.defaultSound
         let storedPer = d.integer(forKey: "perPage")
         perPage = storedPer > 0 ? storedPer : 6
     }

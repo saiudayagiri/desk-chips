@@ -2,8 +2,9 @@ import AppKit
 
 /// Plays a chime shortly before each timed meeting, so it's heard even while you work in another app.
 final class Alerter {
-    /// Chimes that ship with macOS, in the order the menu lists them.
-    static let sounds = ["Glass", "Hero", "Ping", "Submarine", "Funk", "Purr"]
+    /// DeskChips' own chimes (Resources/Sounds, made by tools/make_chimes.py), in menu order.
+    static let sounds = ["Rise", "Ding-dong", "Bell", "Sparkle", "Pluck", "Soft"]
+    static let defaultSound = "Rise"
     static let leads = [1, 5, 10, 15]
 
     private let store: CalendarStore
@@ -34,9 +35,15 @@ final class Alerter {
         }
     }
 
+    private static func sound(_ name: String) -> NSSound? {
+        let file = (sounds.contains(name) ? name : defaultSound).lowercased()
+        guard let url = Bundle.main.url(forResource: file, withExtension: "wav", subdirectory: "Sounds") else { return nil }
+        return NSSound(contentsOf: url, byReference: false)
+    }
+
     /// Plays a chime a few times in a row, each starting as the last one ends.
     static func play(_ name: String, times: Int = 1) {
-        guard let sound = NSSound(named: NSSound.Name(name)) else { return }
+        guard let sound = sound(name) else { return }
         let gap = max(sound.duration, 0.8) + 0.15
         for i in 0..<times {
             DispatchQueue.main.asyncAfter(deadline: .now() + gap * Double(i)) {

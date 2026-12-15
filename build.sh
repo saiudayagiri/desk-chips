@@ -15,6 +15,7 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/DeskChips" "$APP/Contents/MacOS/DeskChips"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
+cp -R Resources/Sounds "$APP/Contents/Resources/Sounds"
 codesign --force --sign - "$APP"   # ad-hoc signature so macOS can ask for calendar access
 echo "Built $APP"
 

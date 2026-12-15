@@ -18,7 +18,8 @@ and Reminders that have a due date. **Nothing leaves your Mac**: there is no acc
 - **A chip for every meeting and reminder**, counting down: `22h 08m`, `1d 09h`, then `NOW` while it
   runs. An overdue reminder shows `LATE`. A meeting that starts within the hour turns red and
   blinks.
-- **A chime before every meeting**, 5 minutes before by default (or 1, 10, 15, or off). The chips also
+- **A chime before every meeting**, 5 minutes before by default (or 1, 10, 15, or off), from six
+  chimes made for DeskChips ([listen to them](https://saiudayagiri.github.io/desk-chips/#chimes)). The chips also
   come in front of your windows until the meeting starts, so you see it from any app.
 - **Date chips** (Today, Tomorrow, Fri 18 …) head each day. Hover one for the day at a glance: how many
   meetings, how much time is booked, first to last, and what's next.
