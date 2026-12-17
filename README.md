@@ -83,4 +83,4 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Dedication
 
-For Srihari Varma and Rishitha, who got married on 13 December 2026.
+DeskChips was dreamed up on 13 December 2026, the day Srihari Varma and Rishitha got married. It’s a gift to them.
