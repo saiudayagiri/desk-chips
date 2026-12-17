@@ -1,3 +1,5 @@
+<img src="docs/icon.png" width="96" height="96" alt="DeskChips icon: a solid blue chip above a dashed one">
+
 # DeskChips
 
 Still missing meetings? DeskChips keeps every upcoming meeting counting down at the edge of your Mac
@@ -55,7 +57,7 @@ DeskChips picks it up automatically.
     git clone https://github.com/saiudayagiri/desk-chips.git
     cd desk-chips
     ./build.sh            # builds build/DeskChips.app
-    ./build.sh --install  # also copies it to ~/Applications and opens it
+    ./build.sh --install  # also moves it to ~/Applications and opens it
     ./build.sh --zip      # also packs build/DeskChips-<version>.zip
 
 Swift 5.9 or later. Xcode isn't needed: the Command Line Tools are enough

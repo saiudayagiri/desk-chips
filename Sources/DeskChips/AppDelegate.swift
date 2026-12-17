@@ -49,8 +49,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         panel.orderFrontRegardless()
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "calendar.badge.clock",
-                                           accessibilityDescription: "DeskChips")
+        statusItem.button?.image = Self.menuBarIcon()
         let menu = NSMenu()
         menu.delegate = self
         statusItem.menu = menu
@@ -71,6 +70,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         Timer.scheduledTimer(withTimeInterval: max(raisedUntil.timeIntervalSinceNow, 1), repeats: false) { [weak self] _ in
             self?.applyLevel()
         }
+    }
+
+    /// The DeskChips mark for the menu bar: a solid chip over a dashed one.
+    /// A template image, so macOS colours it for light and dark menu bars.
+    static func menuBarIcon() -> NSImage {
+        let img = NSImage(size: NSSize(width: 18, height: 18), flipped: true) { _ in
+            NSColor.black.set()
+            NSBezierPath(roundedRect: NSRect(x: 2, y: 2.5, width: 14, height: 6), xRadius: 1.8, yRadius: 1.8).fill()
+            let lower = NSBezierPath(roundedRect: NSRect(x: 2.65, y: 10.65, width: 12.7, height: 4.7), xRadius: 1.5, yRadius: 1.5)
+            lower.lineWidth = 1.3
+            lower.setLineDash([2.2, 1.3], count: 2, phase: 0)
+            lower.stroke()
+            return true
+        }
+        img.isTemplate = true
+        img.accessibilityDescription = "DeskChips"
+        return img
     }
 
     // MARK: Window placement
