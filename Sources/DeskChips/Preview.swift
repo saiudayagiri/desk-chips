@@ -25,7 +25,7 @@ enum Preview {
         let soon = Chip(id: "soon", kind: .event, title: "Tiru catch-up", calendarName: "Work", calendarColor: .systemRed,
                         start: Date().addingTimeInterval(40 * 60), end: Date().addingTimeInterval(70 * 60),
                         allDay: false, itemIdentifier: "soon",
-                        notes: "Go over the launch checklist.", meetingURL: URL(string: "https://meet.example.com/abc-defg-hij"))
+                        notes: "Go over the launch checklist with Yatharth.", meetingURL: URL(string: "https://meet.example.com/abc-defg-hij"))
         let store = CalendarStore()
         store.showSample(([soon] + chips).sorted { $0.start < $1.start })
         let pager = Pager()
@@ -53,12 +53,12 @@ enum Preview {
         let today = cal.startOfDay(for: Date())
         func day(_ n: Int) -> Date { cal.date(byAdding: .day, value: n, to: today)! }
         var sample: [Todo] = [
-            Todo(title: "Q1 plan with Anuj", notes: "Goals, owners and the three big bets.\nShare a draft by Friday.",
+            Todo(title: "Q1 plan with Anuj", notes: "Goals, owners and the three big bets.\nShare a draft with Himanshu by Friday.",
                  status: .doing, created: day(-3)),
             Todo(title: "Send Ritesh the photos", created: day(-9), due: day(-1)),
             Todo(title: "Book tickets with Shivam", created: day(-2), due: day(0)),
             Todo(title: "Reply to Gaurav", created: day(-1)),
-            Todo(title: "Read the onboarding doc", created: day(0)),
+            Todo(title: "Review Adarsh's pull request", created: day(0)),
             Todo(title: "Clean up old files", status: .closed, created: day(-6), closed: day(-1)),
         ]
         for i in sample.indices { sample[i].updated = sample[i].created }
