@@ -1,25 +1,29 @@
-// A working copy of the DeskChips column, with made-up meetings around the visitor's own clock.
+// A working copy of the DeskChips column, with made-up meetings on a pretend office-hours clock.
 (function () {
   const root = document.getElementById("demo");
   if (!root) return;
 
   const PER_PAGE = 6;
   const MIN = 60e3;
-  const start = Date.now();
   const atDay = (days, h, m) => {
     const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + days); d.setHours(h, m);
     return d;
   };
+  // The demo runs on a pretend clock that starts at 12:22 today, so its meetings
+  // fall in office hours (10 am to 7 pm) whatever time it is for the visitor.
+  const loaded = Date.now();
+  const demoStart = +atDay(0, 12, 22);
+  const clock = () => demoStart + (Date.now() - loaded);
   const meetings = [
-    { title: "Tiru catch-up", start: new Date(start + 38 * MIN), mins: 30, color: "#e5484d", cal: "Work" },
-    { title: "Srihari & Rishitha lunch", start: new Date(start + 100 * MIN), mins: 60, color: "#30a46c", cal: "Personal" },
-    { title: "Teja review", start: new Date(start + 190 * MIN), mins: 60, color: "#0673f9", cal: "Work" },
+    { title: "Tiru catch-up", start: atDay(0, 13, 0), mins: 30, color: "#e5484d", cal: "Work" },
+    { title: "Srihari & Rishitha lunch", start: atDay(0, 13, 30), mins: 60, color: "#30a46c", cal: "Personal" },
+    { title: "Teja review", start: atDay(0, 15, 0), mins: 60, color: "#0673f9", cal: "Work" },
+    { title: "Kishore & Swathi sync", start: atDay(0, 17, 30), mins: 30, color: "#0673f9", cal: "Work" },
     { title: "Mahendra sync", start: atDay(1, 10, 0), mins: 15, color: "#0673f9", cal: "Work" },
-    { title: "Prassu lunch", start: atDay(1, 13, 0), mins: 60, color: "#30a46c", cal: "Personal" },
-    { title: "Swathi coffee", start: atDay(1, 17, 30), mins: 45, color: "#f76b15", cal: "Personal" },
-    { title: "Ratnasri demo", start: atDay(2, 10, 0), mins: 60, color: "#0673f9", cal: "Work" },
-    { title: "Kishore's farewell", start: atDay(3, 12, 0), mins: 0, color: "#8e4ec6", cal: "Home" },
-    { title: "Prahlad trip", start: atDay(5, 9, 0), mins: 120, color: "#f76b15", cal: "Travel" },
+    { title: "Prassu design meeting", start: atDay(1, 11, 30), mins: 60, color: "#0673f9", cal: "Work" },
+    { title: "Prasad & Ratnasri review", start: atDay(1, 14, 0), mins: 60, color: "#0673f9", cal: "Work" },
+    { title: "Kishore's farewell", start: atDay(3, 17, 0), mins: 90, color: "#8e4ec6", cal: "Personal" },
+    { title: "Prahlad trip", start: atDay(5, 10, 0), mins: 120, color: "#f76b15", cal: "Travel" },
   ].sort((a, b) => a.start - b.start);
 
   const pad = (n) => String(n).padStart(2, "0");
@@ -68,7 +72,7 @@
 
   let current = 0;
   function render() {
-    const now = Date.now();
+    const now = clock();
     const all = pages();
     current = Math.min(current, all.length - 1);
     const html = all[current].map((c) => {

@@ -12,22 +12,29 @@ enum Preview {
         func at(_ day: Int, _ hour: Int, _ min: Int = 0) -> Date {
             cal.date(byAdding: .minute, value: day * 1440 + hour * 60 + min, to: today)!
         }
-        let colors: [NSColor] = [.systemBlue, .systemGreen, .systemOrange, .systemPurple]
-        let rows: [(String, Int, Int, Int)] = [
-            ("Teja review", 0, 23, 30), ("Aman update", 0, 23, 50),
-            ("Mahendra sync", 1, 10, 0), ("Prassu lunch", 1, 13, 0), ("Swathi coffee", 1, 17, 30),
-            ("Ratnasri demo", 2, 10, 0), ("Kishore's farewell", 3, 12, 0), ("Prahlad trip", 5, 9, 0),
+        // A pretend clock at 12:22 today, so the meetings sit in office hours.
+        let now = at(0, 12, 22)
+        let rows: [(String, Int, Int, Int, Int, NSColor)] = [
+            ("Tiru catch-up", 0, 13, 0, 30, .systemRed),
+            ("Srihari & Rishitha lunch", 0, 13, 30, 60, .systemGreen),
+            ("Teja review", 0, 15, 0, 60, .systemBlue),
+            ("Kishore & Swathi sync", 0, 17, 30, 30, .systemBlue),
+            ("Mahendra sync", 1, 10, 0, 15, .systemBlue),
+            ("Prassu design meeting", 1, 11, 30, 60, .systemBlue),
+            ("Prasad & Ratnasri review", 1, 14, 0, 60, .systemBlue),
+            ("Aman update", 1, 16, 30, 30, .systemBlue),
+            ("Kishore's farewell", 3, 17, 0, 90, .systemPurple),
+            ("Prahlad trip", 5, 10, 0, 120, .systemOrange),
         ]
         let chips = rows.enumerated().map { i, r in
-            Chip(id: "p\(i)", kind: .event, title: r.0, calendarName: "Work", calendarColor: colors[i % 4],
-                 start: at(r.1, r.2, r.3), end: at(r.1, r.2 + 1, r.3), allDay: false, itemIdentifier: "p\(i)")
+            Chip(id: i == 0 ? "soon" : "p\(i)", kind: .event, title: r.0, calendarName: i == 1 || i == 8 ? "Personal" : "Work",
+                 calendarColor: r.5, start: at(r.1, r.2, r.3), end: at(r.1, r.2, r.3 + r.4), allDay: false,
+                 itemIdentifier: "p\(i)",
+                 notes: i == 0 ? "Go over the launch checklist with Yatharth." : nil,
+                 meetingURL: i == 0 ? URL(string: "https://meet.example.com/abc-defg-hij") : nil)
         }
-        let soon = Chip(id: "soon", kind: .event, title: "Tiru catch-up", calendarName: "Work", calendarColor: .systemRed,
-                        start: Date().addingTimeInterval(40 * 60), end: Date().addingTimeInterval(70 * 60),
-                        allDay: false, itemIdentifier: "soon",
-                        notes: "Go over the launch checklist with Yatharth.", meetingURL: URL(string: "https://meet.example.com/abc-defg-hij"))
         let store = CalendarStore()
-        store.showSample(([soon] + chips).sorted { $0.start < $1.start })
+        store.showSample(chips, now: now)
         let pager = Pager()
         pager.start = first
         let hover = HoverModel()

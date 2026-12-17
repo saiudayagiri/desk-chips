@@ -50,8 +50,9 @@ final class CalendarStore: ObservableObject {
     private var tick: Timer?
 
     /// For `DeskChips --preview`: show these chips instead of reading the calendars.
-    func showSample(_ sample: [Chip]) {
+    func showSample(_ sample: [Chip], now: Date) {
         chips = sample
+        self.now = now
         access = .granted
     }
     private var lastReload = Date.distantPast
