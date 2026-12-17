@@ -11,7 +11,8 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    # Intel runner: GitHub often has no Apple-silicon Macs free. The build makes one app for both kinds.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v5
       - name: Build
