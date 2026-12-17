@@ -13,7 +13,7 @@ screen, and plays a chime before it starts, even while you're busy in another ap
 </p>
 
 DeskChips reads the calendars your Mac already syncs (iCloud, Google, Exchange, subscribed `.ics`)
-and Reminders that have a due date. **Nothing leaves your Mac**: there is no account, server or tracking.
+and Reminders that have a due date. Your to-dos are kept in a file on your Mac. **Nothing leaves your Mac**: there is no account, server or tracking.
 
 ## What it does
 
@@ -33,6 +33,10 @@ and Reminders that have a due date. **Nothing leaves your Mac**: there is no acc
     The calendar itself is untouched.
   - **Delete** this occurrence. It asks first and never deletes a whole series.
   - Click a chip to open it in Calendar or Reminders.
+- **To-dos on the other edge.** Add the work you want to get done and it stays on your desk as a chip
+  until you close it. Each one is a note you can edit, with a status (Open, Doing, Closed) and an
+  optional due day. A to-do past its due day turns red. Closed ones are kept, and you can reopen them
+  from the menu. Switch the column off in the menu bar under **To-dos**.
 - **Menu bar icon** for: the chime, days ahead (7 to 90), which calendars, chips at once, always on top,
   left or right edge, launch at login, and bringing back hidden chips.
 

@@ -47,6 +47,11 @@ final class Settings: ObservableObject {
         didSet { d.set(perPage, forKey: "perPage") }
     }
 
+    /// The to-do column on the opposite edge. On unless switched off.
+    @Published var showTodos: Bool {
+        didSet { d.set(showTodos, forKey: "showTodos") }
+    }
+
     private init() {
         hidden = Set(d.stringArray(forKey: "hidden") ?? [])
         seen = Set(d.stringArray(forKey: "seen") ?? [])
@@ -60,5 +65,6 @@ final class Settings: ObservableObject {
         alertSound = d.string(forKey: "alertSound").flatMap { Alerter.sounds.contains($0) ? $0 : nil } ?? Alerter.defaultSound
         let storedPer = d.integer(forKey: "perPage")
         perPage = storedPer > 0 ? storedPer : 6
+        showTodos = d.object(forKey: "showTodos") as? Bool ?? true
     }
 }

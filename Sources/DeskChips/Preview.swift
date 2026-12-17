@@ -45,4 +45,41 @@ enum Preview {
         try! png.write(to: URL(fileURLWithPath: path))
         print("wrote \(path)")
     }
+
+    /// `DeskChips --preview-todos out.png [head|t0|t1…]` draws the to-do column with made-up to-dos.
+    static func renderTodos(to path: String, hover: String?) {
+        isPreview = true
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: Date())
+        func day(_ n: Int) -> Date { cal.date(byAdding: .day, value: n, to: today)! }
+        var sample: [Todo] = [
+            Todo(title: "Write the Q1 plan", notes: "Goals, owners and the three big bets.\nShare a draft by Friday.",
+                 status: .doing, created: day(-3)),
+            Todo(title: "Renew the domain", created: day(-9), due: day(-1)),
+            Todo(title: "Book flights for the offsite", created: day(-2), due: day(0)),
+            Todo(title: "Reply to Alex about the venue", created: day(-1)),
+            Todo(title: "Read the onboarding doc", created: day(0)),
+            Todo(title: "Clean up old files", status: .closed, created: day(-6), closed: day(-1)),
+        ]
+        for i in sample.indices { sample[i].updated = sample[i].created }
+        let store = TodoStore(sample: sample)
+        let hoverModel = HoverModel()
+        if let hover {
+            if hover == "head" { hoverModel.enter(TodoColumn.headID) }
+            else if let n = Int(hover.dropFirst()), n < store.active.count { hoverModel.enter(store.active[n].id.uuidString) }
+        }
+        let noop = TodoActions(add: {}, edit: { _ in }, setStatus: { _, _ in }, delete: { _ in })
+        let width: CGFloat = hover == nil ? 140 : 720
+        let view = TodoColumn(store: store, hover: hoverModel, pager: Pager(), actions: noop)
+            .frame(width: width, height: 760)
+            .padding(.trailing, 24)
+        let r = ImageRenderer(content: view)
+        r.scale = 2
+        guard let img = r.nsImage, let tiff = img.tiffRepresentation,
+              let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]) else {
+            print("render failed"); exit(1)
+        }
+        try! png.write(to: URL(fileURLWithPath: path))
+        print("wrote \(path)")
+    }
 }

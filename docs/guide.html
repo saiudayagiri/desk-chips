@@ -29,6 +29,7 @@
           <li><a href="#chips">Reading the chips</a></li>
           <li><a href="#sound">The chime</a></li>
           <li><a href="#hover">Hovering a chip</a></li>
+          <li><a href="#todos">To-dos</a></li>
           <li><a href="#menu">The menu bar icon</a></li>
           <li><a href="#calendars">Adding calendars</a></li>
           <li><a href="#problems">Fixing problems</a></li>
@@ -106,15 +107,33 @@
           </ul>
         </section>
 
+        <section id="todos">
+          <h2>To-dos</h2>
+          <p>Your to-dos sit on the opposite edge from your meetings: on the left when meetings are on the right. They stay there until you close them, so nothing you meant to do slips away.</p>
+          <ul>
+            <li><b>Add one</b> with the <b>+ Add</b> card under the to-dos, with <b>New to-do…</b> in the menu bar (<kbd>⌘</kbd> <kbd>N</kbd> while the menu is open), or from the TO-DO chip's list.</li>
+            <li><b>Each to-do is a note.</b> Give it a title, notes, a status and, if you like, a due day. Click a to-do chip to edit it.</li>
+            <li><b>Status:</b> <b>Open</b> chips have a dashed border, <b>Doing</b> chips a solid one and sit at the top. <b>Close it</b> takes the chip off your desk.</li>
+            <li><b>Red means late:</b> a to-do turns red the day after its due day. On the day itself it says <b>DUE TODAY</b>.</li>
+            <li><b>Hover the TO-DO chip</b> to see every open to-do in one list. Click one to edit it.</li>
+            <li><b>Hover a to-do</b> to read the whole note and change its status, edit it or delete it.</li>
+            <li><b>Closed to-dos are kept.</b> Find them in the menu bar under <b>To-dos</b>, and click one to reopen it. <b>Delete</b> removes a to-do for good, so close it instead if you want a record.</li>
+          </ul>
+          <p>The order is: Doing first, then late ones, then by due day, then oldest first, so old to-dos don't sink out of sight.</p>
+          <p>To-dos are saved in <code>Library/Application Support/DeskChips/todos.json</code>, a plain text file you can back up. <b>Show the to-do file</b> in the menu opens its folder. They are not synced to other devices.</p>
+        </section>
+
         <section id="menu">
           <h2>The menu bar icon</h2>
           <p>Click the DeskChips icon in the menu bar (a solid block above a dashed one). The first line shows how many chips are coming up.</p>
           <div class="menu-list">
+            <div><b>New to-do…</b><span>Opens a new to-do to fill in. Shortcut <kbd>⌘</kbd> <kbd>N</kbd>.</span></div>
             <div><b>Refresh</b><span>Reads your calendars again. DeskChips also updates by itself when a calendar changes. Shortcut <kbd>⌘</kbd> <kbd>R</kbd>.</span></div>
             <div><b>Show next</b><span>How far ahead to look: 7, 14, 30, 60 or 90 days. The default is 60.</span></div>
             <div><b>Chips at once</b><span>4, 6, 8 or 10 chips per page, date chips included.</span></div>
             <div><b>Calendars</b><span>Tick the calendars and reminder lists you want to see.</span></div>
             <div><b>Sound</b><span>When to play the chime before a meeting, or off, and which chime. See <a href="#sound">the chime</a>.</span></div>
+            <div><b>To-dos</b><span>Switch the to-do column on or off, open the to-do file's folder, and reopen closed to-dos. See <a href="#todos">to-dos</a>.</span></div>
             <div><b>Always on top</b><span>Float the chips over your windows instead of sitting on the wallpaper.</span></div>
             <div><b>Show on left edge</b><span>Move the column to the left side of the screen.</span></div>
             <div><b>Launch at login</b><span>Start DeskChips when you log in to your Mac.</span></div>
@@ -176,7 +195,7 @@
         <section id="privacy">
           <h2>Privacy</h2>
           <p>DeskChips reads your calendars and reminders through macOS, on your Mac, and sends nothing anywhere. It has no account, no server, no analytics and no network code apart from opening a meeting link when you click Join meeting.</p>
-          <p>It writes two things, both in your Library folder: its settings, and a list of your calendars' names (not your events), which helps when checking which calendars are shown.</p>
+          <p>It writes three things, all in your Library folder: its settings, your to-dos, and a list of your calendars' names (not your events), which helps when checking which calendars are shown.</p>
         </section>
 
         <section id="build">

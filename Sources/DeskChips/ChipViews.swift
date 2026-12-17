@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 /// Light/dark colour pair, like the tracker's CSS tokens.
-private func dyn(_ light: UInt32, _ dark: UInt32, _ alpha: CGFloat = 1) -> Color {
+func dyn(_ light: UInt32, _ dark: UInt32, _ alpha: CGFloat = 1) -> Color {
     func c(_ v: UInt32) -> NSColor {
         NSColor(srgbRed: CGFloat((v >> 16) & 0xff) / 255, green: CGFloat((v >> 8) & 0xff) / 255,
                 blue: CGFloat(v & 0xff) / 255, alpha: alpha)
@@ -143,9 +143,9 @@ struct HoverArea: NSViewRepresentable {
     }
 }
 
-private let ink = dyn(0x0b0c0e, 0xf2f4f7)
-private let inkMid = dyn(0x4a5160, 0xaab2bf)
-private let inkFaint = dyn(0x8a92a0, 0x6b7380)
+let ink = dyn(0x0b0c0e, 0xf2f4f7)
+let inkMid = dyn(0x4a5160, 0xaab2bf)
+let inkFaint = dyn(0x8a92a0, 0x6b7380)
 
 /// One tracker postcard. At rest 108 px of it shows: the 84 px dashed stamp.
 /// On hover the whole 312 px card slides out and the details open beside it.
@@ -657,17 +657,7 @@ struct ChipColumn: View {
 
     /// Just an arrow, centred over the chips' stamps. Faded out when there is nothing that way.
     private func arrow(up: Bool, enabled: Bool, go: @escaping () -> Void) -> some View {
-        Image(systemName: up ? "chevron.up" : "chevron.down")
-            .font(.system(size: 13, weight: .bold))
-            .foregroundStyle(dyn(0x4a5160, 0xaab2bf))
-            .frame(width: 30, height: 30)
-            .background(Circle().fill(Tok.ground).shadow(color: .black.opacity(0.12), radius: 5, y: 3))
-            .overlay(Circle().stroke(Tok.line, lineWidth: 1))
-            .opacity(enabled ? 1 : 0.25)
-            .frame(width: 108)
-            .contentShape(Rectangle())
-            .onTapGesture { if enabled { withAnimation(.easeOut(duration: 0.2)) { go() } } }
-            .help(up ? "Earlier" : "Later")
+        PageArrow(up: up, enabled: enabled, go: go)
     }
 
     private func row(_ chip: Chip) -> some View {
