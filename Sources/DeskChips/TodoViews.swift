@@ -330,6 +330,8 @@ struct TodoColumn: View {
     @ObservedObject var pager: Pager
     @ObservedObject var settings = Settings.shared
     let actions: TodoActions
+    /// Cards per page; the user's setting unless a preview asks for more.
+    var cards: Int? = nil
 
     static let headID = "todo-head"
     /// Meetings on the right put the to-dos on the left, and the other way round.
@@ -337,7 +339,7 @@ struct TodoColumn: View {
 
     var body: some View {
         let open = store.active
-        let pages = Self.paginate(open, cards: max(3, settings.perPage))
+        let pages = Self.paginate(open, cards: max(3, cards ?? settings.perPage))
         let at = min(pager.start, pages.count - 1)
         VStack(alignment: right ? .trailing : .leading, spacing: 8) {
             Spacer(minLength: 12)

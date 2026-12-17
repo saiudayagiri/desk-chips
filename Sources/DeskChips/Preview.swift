@@ -16,7 +16,7 @@ enum Preview {
         let rows: [(String, Int, Int, Int)] = [
             ("Teja review", 0, 23, 30), ("Aman update", 0, 23, 50),
             ("Mahendra sync", 1, 10, 0), ("Prassu lunch", 1, 13, 0), ("Swathi coffee", 1, 17, 30),
-            ("Ratnasri demo", 2, 10, 0), ("Kishore's farewell", 3, 12, 0), ("Hari & Rishitha lunch", 4, 13, 0), ("Prahlad trip", 5, 9, 0),
+            ("Ratnasri demo", 2, 10, 0), ("Kishore's farewell", 3, 12, 0), ("Prahlad trip", 5, 9, 0),
         ]
         let chips = rows.enumerated().map { i, r in
             Chip(id: "p\(i)", kind: .event, title: r.0, calendarName: "Work", calendarColor: colors[i % 4],
@@ -55,6 +55,8 @@ enum Preview {
         var sample: [Todo] = [
             Todo(title: "Q1 plan with Anuj", notes: "Goals, owners and the three big bets.\nShare a draft with Himanshu by Friday.",
                  status: .doing, created: day(-3)),
+            Todo(title: "Srihari & Rishitha's wedding",
+                 notes: "Travel with Himanshu on Friday evening. The gift is packed.", created: day(-20)),
             Todo(title: "Send Ritesh the photos", created: day(-9), due: day(-1)),
             Todo(title: "Book tickets with Shivam", created: day(-2), due: day(0)),
             Todo(title: "Reply to Gaurav", created: day(-1)),
@@ -70,8 +72,8 @@ enum Preview {
         }
         let noop = TodoActions(add: {}, edit: { _ in }, setStatus: { _, _ in }, delete: { _ in })
         let width: CGFloat = hover == nil ? 140 : 720
-        let view = TodoColumn(store: store, hover: hoverModel, pager: Pager(), actions: noop)
-            .frame(width: width, height: 760)
+        let view = TodoColumn(store: store, hover: hoverModel, pager: Pager(), actions: noop, cards: 8)
+            .frame(width: width, height: 900)
             .padding(.trailing, 24)
         let r = ImageRenderer(content: view)
         r.scale = 2
