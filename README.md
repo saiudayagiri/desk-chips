@@ -80,3 +80,7 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## License
 
 [MIT](LICENSE)
+
+## Dedication
+
+For Srihari Varma and Rishitha, who got married on 13 December 2026.

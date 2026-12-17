@@ -267,3 +267,6 @@ button.button { border: 0; cursor: pointer; }
   .menu-shot { height: 410px; }
   .menu-shot .mb-sub { display: none; }
 }
+
+/* A dedication that stays at the foot of every page. */
+.foot .dedication { flex-basis: 100%; margin: 6px 0 0; color: var(--faint); font-style: italic; }

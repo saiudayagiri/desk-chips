@@ -14,15 +14,15 @@ enum Preview {
         }
         let colors: [NSColor] = [.systemBlue, .systemGreen, .systemOrange, .systemPurple]
         let rows: [(String, Int, Int, Int)] = [
-            ("Design review", 0, 23, 30), ("Send weekly update", 0, 23, 50),
-            ("Team standup", 1, 10, 0), ("Lunch with Alex", 1, 13, 0), ("Dentist", 1, 17, 30),
-            ("Product demo", 2, 10, 0), ("Rent due", 3, 12, 0), ("Flight to Berlin", 5, 9, 0),
+            ("Teja review", 0, 23, 30), ("Aman update", 0, 23, 50),
+            ("Mahendra sync", 1, 10, 0), ("Prassu lunch", 1, 13, 0), ("Swathi coffee", 1, 17, 30),
+            ("Ratnasri demo", 2, 10, 0), ("Kishore's farewell", 3, 12, 0), ("Prahlad trip", 5, 9, 0),
         ]
         let chips = rows.enumerated().map { i, r in
             Chip(id: "p\(i)", kind: .event, title: r.0, calendarName: "Work", calendarColor: colors[i % 4],
                  start: at(r.1, r.2, r.3), end: at(r.1, r.2 + 1, r.3), allDay: false, itemIdentifier: "p\(i)")
         }
-        let soon = Chip(id: "soon", kind: .event, title: "Call with Sam", calendarName: "Work", calendarColor: .systemRed,
+        let soon = Chip(id: "soon", kind: .event, title: "Tiru catch-up", calendarName: "Work", calendarColor: .systemRed,
                         start: Date().addingTimeInterval(40 * 60), end: Date().addingTimeInterval(70 * 60),
                         allDay: false, itemIdentifier: "soon",
                         notes: "Go over the launch checklist.", meetingURL: URL(string: "https://meet.example.com/abc-defg-hij"))
@@ -53,11 +53,11 @@ enum Preview {
         let today = cal.startOfDay(for: Date())
         func day(_ n: Int) -> Date { cal.date(byAdding: .day, value: n, to: today)! }
         var sample: [Todo] = [
-            Todo(title: "Write the Q1 plan", notes: "Goals, owners and the three big bets.\nShare a draft by Friday.",
+            Todo(title: "Q1 plan with Anuj", notes: "Goals, owners and the three big bets.\nShare a draft by Friday.",
                  status: .doing, created: day(-3)),
-            Todo(title: "Renew the domain", created: day(-9), due: day(-1)),
-            Todo(title: "Book flights for the offsite", created: day(-2), due: day(0)),
-            Todo(title: "Reply to Alex about the venue", created: day(-1)),
+            Todo(title: "Send Ritesh the photos", created: day(-9), due: day(-1)),
+            Todo(title: "Book tickets with Shivam", created: day(-2), due: day(0)),
+            Todo(title: "Reply to Gaurav", created: day(-1)),
             Todo(title: "Read the onboarding doc", created: day(0)),
             Todo(title: "Clean up old files", status: .closed, created: day(-6), closed: day(-1)),
         ]

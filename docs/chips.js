@@ -11,14 +11,14 @@
     return d;
   };
   const meetings = [
-    { title: "Call with Sam", start: new Date(start + 38 * MIN), mins: 30, color: "#e5484d", cal: "Work" },
-    { title: "Design review", start: new Date(start + 190 * MIN), mins: 60, color: "#0673f9", cal: "Work" },
-    { title: "Team standup", start: atDay(1, 10, 0), mins: 15, color: "#0673f9", cal: "Work" },
-    { title: "Lunch with Alex", start: atDay(1, 13, 0), mins: 60, color: "#30a46c", cal: "Personal" },
-    { title: "Dentist", start: atDay(1, 17, 30), mins: 45, color: "#f76b15", cal: "Personal" },
-    { title: "Product demo", start: atDay(2, 10, 0), mins: 60, color: "#0673f9", cal: "Work" },
-    { title: "Rent due", start: atDay(3, 12, 0), mins: 0, color: "#8e4ec6", cal: "Home" },
-    { title: "Flight to Berlin", start: atDay(5, 9, 0), mins: 120, color: "#f76b15", cal: "Travel" },
+    { title: "Tiru catch-up", start: new Date(start + 38 * MIN), mins: 30, color: "#e5484d", cal: "Work" },
+    { title: "Teja review", start: new Date(start + 190 * MIN), mins: 60, color: "#0673f9", cal: "Work" },
+    { title: "Mahendra sync", start: atDay(1, 10, 0), mins: 15, color: "#0673f9", cal: "Work" },
+    { title: "Prassu lunch", start: atDay(1, 13, 0), mins: 60, color: "#30a46c", cal: "Personal" },
+    { title: "Swathi coffee", start: atDay(1, 17, 30), mins: 45, color: "#f76b15", cal: "Personal" },
+    { title: "Ratnasri demo", start: atDay(2, 10, 0), mins: 60, color: "#0673f9", cal: "Work" },
+    { title: "Kishore's farewell", start: atDay(3, 12, 0), mins: 0, color: "#8e4ec6", cal: "Home" },
+    { title: "Prahlad trip", start: atDay(5, 9, 0), mins: 120, color: "#f76b15", cal: "Travel" },
   ].sort((a, b) => a.start - b.start);
 
   const pad = (n) => String(n).padStart(2, "0");
